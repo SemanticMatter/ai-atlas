@@ -48,3 +48,9 @@ Confirm the source identity, review status and evidence locator. Read each claim
 For a merged update that needs reversal, use a reviewed revert PR and regenerate dependent artifacts if later changes overlap. Recheck reference-set coverage and run validation and tests. If an editorial PR has not merged, closing it records the decision without changing site content.
 
 Scoped updates leave the comprehensive snapshot date and application version unchanged. Proposals record their own search interval and their independently measured link checks. The About dialog shows recent targeted updates by coverage interval. A separately reviewed release can revise the application version and changelog together. Only a comprehensive editorial review should advance the overall snapshot.
+
+### Inbox and publication
+
+Never open or merge a PR from `research/inbox/*`. Those branches submit immutable data for the queue. Review and merge only the resulting `research/editorial/*` PR. Keep the normal build check required in branch protection so inbox changes cannot pass through a PR. CI also rejects added or modified inbox paths on default-branch pushes before Pages deployment. An older inbox file can be removed through a cleanup PR. Its history and accepted archive remain available.
+
+Public freshness is derived from accepted `research/archive/` records in the published revision. The newest coverage-through date determines the month shown, with the full coverage interval available in About. This measures the scope of the targeted review. The comprehensive snapshot, software version and reference availability audit are displayed separately.
