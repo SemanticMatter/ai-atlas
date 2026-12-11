@@ -469,7 +469,7 @@
   },
   {
     "id": "topic-064",
-    "context": "Graph-augmented retrieval uses relationships between entities to locate or organize evidence. A structured query might follow an asset-to-system-to-requirement path, while a graph-summary approach can collect themes across a large document corpus. These methods solve different retrieval problems and should not be treated as a single universal GraphRAG algorithm. Graph structure can support joins, navigation, and aggregation that a nearest-neighbour search does not express directly. Formal inference is an additional capability that depends on the graph's semantics and reasoning engine; the presence of nodes and edges alone is not enough.",
+    "context": "Graph-augmented retrieval uses relationships between entities to locate or organize evidence. A structured query might follow an asset-to-system-to-requirement path, while a graph-summary approach can collect themes across a large document corpus. These methods solve different retrieval problems and should not be treated as a single universal GraphRAG algorithm. Graph structure can support joins, navigation, and aggregation that a nearest-neighbour search does not express directly. Formal inference is an additional capability that depends on the graph's semantics and reasoning engine; the presence of nodes and edges alone is not enough. The SPARQL 1.2 Working Draft describes query patterns for triple terms and reifiers. These patterns can retrieve contextual details such as the reported source of a claim. Check support in the chosen graph engine and distinguish retrieving a claim from verifying it.",
     "example": "A user asks which maintenance requirements affect equipment in a particular subsystem. A structured query follows approved relationships from the subsystem to assets and applicable requirements, then retrieves source passages. Missing relationships are reported as coverage gaps rather than silently interpreted as absence of a requirement.",
     "limitation": "Graphs can contain extraction errors, stale relationships, or missing links. A coherent path through a graph is not automatically a valid inference, and corpus summaries can obscure exceptions or minority evidence.",
     "refs": [
@@ -482,6 +482,13 @@
         "title": "SPARQL 1.1 Query Language — W3C Recommendation",
         "url": "https://www.w3.org/TR/sparql11-query/",
         "kind": "documentation"
+      },
+      {
+        "title": "SPARQL 1.2 Query Language",
+        "url": "https://www.w3.org/TR/2026/WD-sparql12-query-20261201/",
+        "kind": "standard",
+        "review_status": "draft",
+        "revised_at": "2026-12-01"
       }
     ],
     "related": [

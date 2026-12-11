@@ -1,0 +1,134 @@
+{
+  "proposal": {
+    "schema_version": 1,
+    "id": "2026-12-11-rdf-sparql-drafts",
+    "created_at": "2026-12-11T12:50:57Z",
+    "coverage": {
+      "from": "2026-11-28",
+      "through": "2026-12-11"
+    },
+    "base_commit": "e0bcd3eb9b8f567e0ae2b193ee2e542d703b0ea9",
+    "summary": "Targeted integration test and editorial update: add dated W3C RDF 1.2 and SPARQL 1.2 draft references, clarifying statement-level context and the distinction between querying a claim and establishing its truth.",
+    "limitations": "Targeted review, not a comprehensive refresh of all five facets. Checked the official W3C document headers, status and relevant sections; implementation conformance was not tested. HTTP reachability is for the repository workflow to measure. No change to the comprehensive research snapshot is warranted.",
+    "excluded": [
+      "NeurIPS 2026 work on formal agent planning, reinforcement learning and scientific computing was considered but deferred to a separate research review; this integration test limits its scope to two closely related W3C drafts."
+    ],
+    "sources": [
+      {
+        "id": "rdf12-primer",
+        "title": "RDF 1.2 Primer",
+        "authors": [
+          "W3C RDF & SPARQL Working Group"
+        ],
+        "revised_at": "2026-12-04",
+        "url": "https://www.w3.org/TR/2026/DNOTE-rdf12-primer-20261204/",
+        "source_type": "documentation",
+        "review_status": "draft",
+        "evidence_locator": "Status of This Document; section 3.5, Triple terms; appendix C",
+        "relevance": "Introduces a concrete representation for statements about propositions and illustrates how contextual details can be attached to reifiers.",
+        "limitations": "Informative Group Note Draft, not a W3C Recommendation or a normative specification. A described proposition is not necessarily asserted or true."
+      },
+      {
+        "id": "sparql12-query",
+        "title": "SPARQL 1.2 Query Language",
+        "authors": [
+          "W3C RDF & SPARQL Working Group"
+        ],
+        "revised_at": "2026-12-01",
+        "url": "https://www.w3.org/TR/2026/WD-sparql12-query-20261201/",
+        "source_type": "standard",
+        "review_status": "draft",
+        "evidence_locator": "Status of This Document; sections 4.3 and 4.3.1 (nested triple patterns and reification); section 17.4.6 (functions on triple terms)",
+        "relevance": "Provides a worked query pattern that retrieves contextual information about an RDF proposition, complementing the existing SPARQL 1.1 reference.",
+        "limitations": "Working Draft, not a final Recommendation. Support in deployed engines must be checked separately; query matches do not establish truth."
+      }
+    ],
+    "operations": [
+      {
+        "id": "rdf-reference",
+        "type": "add-reference",
+        "topic": "topic-003",
+        "source": "rdf12-primer",
+        "rationale": "Add an introductory primary source for RDF statement-level modelling alongside the existing OWL 2 primer.",
+        "evidence": [
+          {
+            "source": "rdf12-primer",
+            "claim": "A triple term denotes a proposition, and a reifier can carry contextual information about it without requiring that the proposition itself be asserted.",
+            "assessment": "The draft primer distinguishes the proposition from its reifier and explicitly explains that describing a proposition does not imply it. This is useful for evidence-aware knowledge modelling."
+          }
+        ]
+      },
+      {
+        "id": "rdf-context",
+        "type": "replace-topic",
+        "topic": "topic-003",
+        "field": "context",
+        "expected": "A knowledge graph connects identifiable entities through named relationships. An ontology adds a shared conceptual model: classes, properties and sometimes axioms that define what those relationships mean. This helps information from different systems refer to the same equipment, process or organisation consistently. With a suitable reasoner, explicit assertions can support additional logical conclusions. The graph itself is a representation rather than a complete reasoning system. It becomes useful through queries, validation, inference and applications that preserve the distinction between stated facts, derived claims and missing knowledge.",
+        "value": "A knowledge graph connects identifiable entities through named relationships. An ontology adds a shared conceptual model: classes, properties and sometimes axioms that define what those relationships mean. This helps information from different systems refer to the same equipment, process or organisation consistently. With a suitable reasoner, explicit assertions can support additional logical conclusions. The graph itself is a representation rather than a complete reasoning system. It becomes useful through queries, validation, inference and applications that preserve the distinction between stated facts, derived claims and missing knowledge. The RDF 1.2 draft primer illustrates how triple terms and reifiers can represent a proposition and describe its context separately. For example, a graph can record who reported a disputed relationship without treating that relationship as established fact. This is a modelling capability, not a guarantee of trustworthy evidence.",
+        "rationale": "Make the distinction between describing a proposition and asserting it concrete.",
+        "evidence": [
+          {
+            "source": "rdf12-primer",
+            "claim": "A triple term denotes a proposition, and a reifier can carry contextual information about it without requiring that the proposition itself be asserted.",
+            "assessment": "The draft primer distinguishes the proposition from its reifier and explicitly explains that describing a proposition does not imply it. This is useful for evidence-aware knowledge modelling."
+          }
+        ]
+      },
+      {
+        "id": "sparql-reference",
+        "type": "add-reference",
+        "topic": "topic-064",
+        "source": "sparql12-query",
+        "rationale": "Retain the SPARQL 1.1 Recommendation and add a separately labelled newer draft for context-aware query patterns.",
+        "evidence": [
+          {
+            "source": "sparql12-query",
+            "claim": "The SPARQL 1.2 Working Draft describes nested triple patterns and patterns for matching reifying triples, enabling queries over contextual details associated with propositions.",
+            "assessment": "Section 4.3 and its authority example support the proposed explanation. This is a draft language capability, not evidence of universal implementation or reliable inference."
+          }
+        ]
+      },
+      {
+        "id": "sparql-context",
+        "type": "replace-topic",
+        "topic": "topic-064",
+        "field": "context",
+        "expected": "Graph-augmented retrieval uses relationships between entities to locate or organize evidence. A structured query might follow an asset-to-system-to-requirement path, while a graph-summary approach can collect themes across a large document corpus. These methods solve different retrieval problems and should not be treated as a single universal GraphRAG algorithm. Graph structure can support joins, navigation, and aggregation that a nearest-neighbour search does not express directly. Formal inference is an additional capability that depends on the graph's semantics and reasoning engine; the presence of nodes and edges alone is not enough.",
+        "value": "Graph-augmented retrieval uses relationships between entities to locate or organize evidence. A structured query might follow an asset-to-system-to-requirement path, while a graph-summary approach can collect themes across a large document corpus. These methods solve different retrieval problems and should not be treated as a single universal GraphRAG algorithm. Graph structure can support joins, navigation, and aggregation that a nearest-neighbour search does not express directly. Formal inference is an additional capability that depends on the graph's semantics and reasoning engine; the presence of nodes and edges alone is not enough. The SPARQL 1.2 Working Draft describes query patterns for triple terms and reifiers. These patterns can retrieve contextual details such as the reported source of a claim. Check support in the chosen graph engine and distinguish retrieving a claim from verifying it.",
+        "rationale": "Connect a concrete evolving query mechanism to the existing distinction between retrieval and inference.",
+        "evidence": [
+          {
+            "source": "sparql12-query",
+            "claim": "The SPARQL 1.2 Working Draft describes nested triple patterns and patterns for matching reifying triples, enabling queries over contextual details associated with propositions.",
+            "assessment": "Section 4.3 and its authority example support the proposed explanation. This is a draft language capability, not evidence of universal implementation or reliable inference."
+          }
+        ]
+      }
+    ]
+  },
+  "submission": {
+    "sha": "028a5793fd41ec37e9419c6a23989bedab4375b1"
+  },
+  "changes": [
+    {
+      "operation": "rdf-context",
+      "type": "replace-topic",
+      "target": "topic-003"
+    },
+    {
+      "operation": "rdf-reference",
+      "type": "add-reference",
+      "target": "topic-003"
+    },
+    {
+      "operation": "sparql-context",
+      "type": "replace-topic",
+      "target": "topic-064"
+    },
+    {
+      "operation": "sparql-reference",
+      "type": "add-reference",
+      "target": "topic-064"
+    }
+  ]
+}
