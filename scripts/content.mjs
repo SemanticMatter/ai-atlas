@@ -3,6 +3,15 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 export const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 export const read=name=>JSON.parse(fs.readFileSync(path.join(root,'content',name),'utf8'));
+function recentResearchUpdates(){
+ const archive=path.join(root,'research/archive');
+ if(!fs.existsSync(archive))return [];
+ return fs.readdirSync(archive).filter(name=>name.endsWith('.json')).map(name=>{
+  const {proposal,changes}=JSON.parse(fs.readFileSync(path.join(archive,name),'utf8'));
+  return {id:proposal.id,coverageThrough:proposal.coverage.through,summary:proposal.summary,
+   targets:[...new Set(changes.map(change=>change.target))]};
+ }).sort((a,b)=>b.coverageThrough.localeCompare(a.coverageThrough,'en')||a.id.localeCompare(b.id,'en')).slice(0,5);
+}
 export function loadContent(){
  const base=read('taxonomy-base.json');
  const extra=fs.readdirSync(path.join(root,'content')).filter(n=>/^enrichment-.+\.json$/.test(n)).sort().flatMap(read);
@@ -15,6 +24,7 @@ export function loadContent(){
  const auditPath=path.join(root,'content/link-checks.json');
  const audit=fs.existsSync(auditPath)?JSON.parse(fs.readFileSync(auditPath,'utf8')):null;
  return {tree:base.tree,topics,glossary:read('glossary.json'),history:read('history-base.json'),...read('learning.json'),meta,updated:meta.snapshot_date,
+ recentResearchUpdates:recentResearchUpdates(),
  linkAudit:audit?{finished_at:audit.finished_at,counts:audit.counts}:null,
  linkChecks:Object.fromEntries((audit?.results||[]).map(r=>[r.url,{checked_at:r.checked_at,state:r.state,http_status:r.http_status,final_url:r.final_url}]))};
 }

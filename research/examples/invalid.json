@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "id": "slsa-build-provenance-v11",
+  "created_at": "2026-12-11T12:34:33Z",
+  "coverage": {
+    "from": "2025-04-20",
+    "through": "2025-04-27"
+  },
+  "base_commit": "130cb8bc5282a89cbdc76614b957991e862933f5",
+  "summary": "Add a software build provenance standard to the guide on interpretability, provenance and human review.",
+  "limitations": "This is a targeted retrospective example. The standard concerns builds, not scientific validation of the training process or the resulting model.",
+  "excluded": [],
+  "sources": [
+    {
+      "id": "slsa-v11",
+      "title": "SLSA v1.1: Provenance",
+      "authors": [
+        "SLSA project"
+      ],
+      "published_at": "2025-04-21",
+      "url": "https://raw.githubusercontent.com/slsa-framework/slsa/619c9bd210582d627564d4446cc1a50db7753ab5/docs/spec/v1.1/provenance.md",
+      "source_type": "standard",
+      "review_status": "unknown",
+      "evidence_locator": "Purpose and Model sections in the v1.1 release sources.",
+      "relevance": "Shows a concrete distinction between tracking a build and assessing the quality of its output.",
+      "limitations": "The specified build attestation is scoped to the producer and declared inputs. It does not assess the quality of a model or dataset."
+    }
+  ],
+  "operations": [
+    {
+      "id": "cite-build-provenance",
+      "type": "add-reference",
+      "topic": "topic-085",
+      "source": "slsa-v11",
+      "rationale": "Give readers a concrete standard for the software side of provenance.",
+      "evidence": [
+        {
+          "source": "slsa-v11",
+          "claim": "Build provenance records which builder and build definition produced a set of software artifacts.",
+          "assessment": "Checked the Purpose and Model sections against the canonical v1.1 release tag and its immutable source blob. The attestation description concerns software artifacts."
+        }
+      ],
+      "path": ".github/workflows/ci-pages.yml"
+    }
+  ]
+}

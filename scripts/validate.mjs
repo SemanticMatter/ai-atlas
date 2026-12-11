@@ -26,23 +26,31 @@ for(const t of d.topics){
 for(const j of d.journeys){assert.equal(new Set(j.topics).size,j.topics.length);for(const id of j.topics)assert.ok(ids.has(id),`${j.id}: unknown ${id}`);}
 assert.deepEqual(d.glossary.map(g=>g.id),['model','training','example-label','prediction','parameters','evaluation']);
 for(const g of d.glossary)assert.ok(g.term&&g.definition?.length>30,'Incomplete glossary term');
-for(const f of d.frontiers){f.refs.forEach(ref);for(const id of f.topics)assert.ok(ids.has(id));}
+assert.equal(new Set(d.frontiers.map(f=>f.id)).size,d.frontiers.length);
+for(const f of d.frontiers){assert.match(f.id,/^[a-z0-9-]+$/);f.refs.forEach(ref);for(const id of f.topics)assert.ok(ids.has(id));}
 const nodes=new Set(d.history.nodes.map(n=>n.id));assert.equal(nodes.size,d.history.nodes.length);
 for(const n of d.history.nodes){assert.ok(n.row>=0&&n.row<d.history.eras.length);for(const k of n.refs)assert.equal(new URL(d.history.sources[k]).protocol,'https:');if(n.future)assert.equal(n.row,d.history.eras.length-1);}
 for(const [a,b] of d.history.edges)assert.ok(nodes.has(a)&&nodes.has(b)&&a!==b,`Invalid history edge ${a} → ${b}`);
 assert.equal(new Set(d.history.edges.map(e=>e.join(':'))).size,d.history.edges.length,'Duplicate history edge');
 const audit=read('link-checks.json'),urls=referenceURLs(d);
+assert.ok([1,2].includes(audit.schema_version));
+if(audit.schema_version===2){
+ assert.ok(Array.isArray(audit.refreshed_urls));
+ assert.equal(new Set(audit.refreshed_urls).size,audit.refreshed_urls.length);
+ for(const url of audit.refreshed_urls){const r=audit.results.find(record=>record.url===url);assert.ok(r && r.checked_at>=audit.started_at && r.checked_at<=audit.finished_at);}
+}
 assert.equal(audit.reference_set_sha256,createHash('sha256').update(urls.join('\n')).digest('hex'),'HTTP audit is stale for the current reference set');
 assert.deepEqual(audit.results.map(r=>r.url).sort(),urls,'Missing/duplicate HTTP audit records');
-const states=new Set(['reachable','access_restricted','rate_limited','not_found','http_error','network_error','not_checked']),counts={};
+const states=new Set(['reachable','access_restricted','rate_limited','not_found','http_error','network_error','not_checked','security_rejected']),counts={};
 for(const r of audit.results){
  assert.ok(states.has(r.state)&&!Number.isNaN(Date.parse(r.checked_at)));counts[r.state]=(counts[r.state]||0)+1;
- assert.ok(r.attempts.length||r.state==='not_checked');
+ assert.ok(r.attempts.length||['not_checked','security_rejected'].includes(r.state));
  if(r.state==='reachable')assert.ok(r.http_status>=200&&r.http_status<300);
  if(r.state==='not_found')assert.ok([404,410].includes(r.http_status));
  for(const attempt of r.attempts)assert.ok(['HEAD','GET'].includes(attempt.method)&&!Number.isNaN(Date.parse(attempt.checked_at)));
 }
 assert.deepEqual(counts,audit.counts);assert.equal(counts.not_found||0,0,'Confirmed missing references require resolution');
+assert.equal(counts.security_rejected||0,0,"Security-rejected references require resolution");
 assert.equal(file('content/link-checks.json'),file('dist/link-checks.json'));
 new vm.Script(file('dist/app.js'));
 for(const f of ['tree','history']){

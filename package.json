@@ -12,6 +12,7 @@
     "test": "python3 -m unittest discover -s tests && node --test tests/*.test.mjs",
     "audit:readability": "node scripts/readability-report.mjs"
   },
-  "dependencies": {},
-  "devDependencies": {}
+  "devDependencies": {
+    "ajv": "8.18.0"
+  }
 }
