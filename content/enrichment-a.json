@@ -44,7 +44,7 @@
   },
   {
     "id": "topic-003",
-    "context": "A knowledge graph connects identifiable entities through named relationships. An ontology adds a shared conceptual model: classes, properties and sometimes axioms that define what those relationships mean. This helps information from different systems refer to the same equipment, process or organisation consistently. With a suitable reasoner, explicit assertions can support additional logical conclusions. The graph itself is a representation rather than a complete reasoning system. It becomes useful through queries, validation, inference and applications that preserve the distinction between stated facts, derived claims and missing knowledge.",
+    "context": "A knowledge graph connects identifiable entities through named relationships. An ontology adds a shared conceptual model: classes, properties and sometimes axioms that define what those relationships mean. This helps information from different systems refer to the same equipment, process or organisation consistently. With a suitable reasoner, explicit assertions can support additional logical conclusions. The graph itself is a representation rather than a complete reasoning system. It becomes useful through queries, validation, inference and applications that preserve the distinction between stated facts, derived claims and missing knowledge. The RDF 1.2 draft primer illustrates how triple terms and reifiers can represent a proposition and describe its context separately. For example, a graph can record who reported a disputed relationship without treating that relationship as established fact. This is a modelling capability, not a guarantee of trustworthy evidence.",
     "example": "An illustrative offshore information model links a pump to its vessel, maintenance procedure, inspection records and responsible team. A query can follow these relationships across source systems instead of relying on matching document names or isolated search keywords alone.",
     "limitation": "A graph does not guarantee correct facts or common meaning. Entity identity, modelling choices, provenance and update policy require care; an absent assertion may mean unknown rather than false.",
     "refs": [
@@ -52,6 +52,13 @@
         "title": "OWL 2 Web Ontology Language Primer",
         "url": "https://www.w3.org/TR/owl2-primer/",
         "kind": "documentation"
+      },
+      {
+        "title": "RDF 1.2 Primer",
+        "url": "https://www.w3.org/TR/2026/DNOTE-rdf12-primer-20261204/",
+        "kind": "documentation",
+        "review_status": "draft",
+        "revised_at": "2026-12-04"
       }
     ],
     "related": [
