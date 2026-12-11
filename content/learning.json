@@ -90,6 +90,7 @@
   ],
   "frontiers": [
     {
+      "id": "reasoning-checks",
       "title": "Reasoning that knows when to check",
       "status": "Active research · task-specific evidence",
       "demonstrated": "Reasoning-oriented reinforcement learning and reflective planning have shown gains on selected tasks. External feedback can help a system select, revise or reject proposed actions.",
@@ -109,6 +110,7 @@
       ]
     },
     {
+      "id": "model-memory",
       "title": "Memory beyond the prompt",
       "status": "Research architectures",
       "demonstrated": "Titans investigates learned memory at inference time. Nested Learning explores interacting learning processes and memory at different update frequencies.",
@@ -139,6 +141,7 @@
       ]
     },
     {
+      "id": "non-autoregressive-language",
       "title": "Language beyond left-to-right",
       "status": "Demonstrated alternative · evolving evaluations",
       "demonstrated": "Diffusion language models generate through iterative denoising rather than exclusively choosing the next token. A 2026 experimental study compares generation quality and computational efficiency across several models and tasks.",
@@ -158,6 +161,7 @@
       ]
     },
     {
+      "id": "world-models",
       "title": "Learning to anticipate the world",
       "status": "World-model and embodied-AI research",
       "demonstrated": "V-JEPA 2 studies self-supervised video representations and action-conditioned prediction for planning. This is one route to world modelling, alongside generative simulation and other dynamics models.",
@@ -177,6 +181,7 @@
       ]
     },
     {
+      "id": "neurosymbolic-checks",
       "title": "Neural proposals. Symbolic checks.",
       "status": "Demonstrated in bounded formal domains",
       "demonstrated": "AlphaGeometry combines a neural language model with symbolic deduction to find geometry proofs. It illustrates a division of work between proposing useful steps and checking formal consequences.",
@@ -202,6 +207,7 @@
       ]
     },
     {
+      "id": "evolutionary-algorithms",
       "title": "Algorithms that evolve",
       "status": "Evaluator-guided discovery",
       "demonstrated": "AlphaEvolve combines language-model proposals, automated evaluation and evolutionary search to improve candidate programs. The evaluator gives the search a concrete signal about which candidates are worth retaining.",

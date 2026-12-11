@@ -89,3 +89,9 @@ Bookmarks and progress use browser-local storage with an in-memory fallback. The
 AI-assisted research, writing and implementation, initiated and maintained by Thomas Hagelien. Explanations, illustrative examples and figures were created for this atlas; referenced publications and font files are third-party works. No institutional affiliation or endorsement is claimed. Source checks do not constitute comprehensive human expert review.
 
 No open-source licence has been chosen for the first-party application or educational content. See [LICENSE.md](LICENSE.md). This project does not silently grant reuse rights to referenced papers; self-hosted fonts carry their supplied SIL Open Font License notices.
+
+## Research maintenance
+
+The browser app remains dependency-free. For repository development, run `npm ci --ignore-scripts` before `npm test` to install the pinned proposal schema validator. The reference transport requires curl and getent on Linux.
+
+Use the [research inbox contract](research/README.md) and the [maintainer runbook](docs/research-maintenance.md) for scoped research updates.

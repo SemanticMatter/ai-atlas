@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "facets": [
+    "Methods and mathematical ideas",
+    "Learning signals and training regimes",
+    "Model families and roles",
+    "Systems, tasks and applications",
+    "Engineering, evaluation and responsible use"
+  ],
+  "sources": [
+    "Check arXiv and OpenReview for original versions, revisions and review records.",
+    "Check established conferences and journals for peer-reviewed work.",
+    "Prefer official research institutions and standards organisations for primary evidence.",
+    "Use official technology documentation for implementation claims and label vendor evidence as such."
+  ],
+  "selection": [
+    "Prioritise scientific credibility, educational and conceptual relevance, material changes and demonstrated practical significance.",
+    "Check underrepresented facets and disciplines. Avoid ranking by citations, publicity or publication volume.",
+    "Omit poorly supported candidates. There is no weekly quota.",
+    "Verify metadata and use a precise evidence locator. Distinguish the scope of a result from future directions.",
+    "Keep older foundational references and explicit caveats. Never infer peer review from availability.",
+    "Record only original summaries, short evidence descriptions and bibliographic references."
+  ],
+  "publication": "Human review and normal default-branch protections are required. The queue never merges or deploys."
+}

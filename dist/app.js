@@ -41,7 +41,7 @@
     const labels={reachable:'HTTP '+a.http_status,not_found:'HTTP '+a.http_status+' · not found',rate_limited:'HTTP 429 · rate limited',access_restricted:'Access restricted'+(a.http_status?' · HTTP '+a.http_status:''),network_error:'Network check inconclusive',http_error:'HTTP '+a.http_status+' · unresolved',not_checked:'Not checked'};
     return (labels[a.state]||'Unresolved')+' · '+a.checked_at.slice(0,10);
   }
-  function refLink(r){let domain='Reference';try{domain=new URL(r.url).hostname.replace(/^www\./,'');}catch{}return `<a class="reference-link" href="${esc(r.url)}" target="_blank" rel="noopener noreferrer"><span class="ref-icon">${icon('file')}</span><span class="ref-text"><strong>${esc(r.title)}</strong><small>${esc(domain)} · ${esc(r.kind||'reference')}${r.year?' · '+esc(r.year):''}</small><small class="reference-status" title="Automated availability check. A successful HTTP response does not verify the source’s content or scientific claims.">${esc(availability(r.url))}</small></span><span class="arrow" aria-hidden="true">↗</span></a>`;}
+  function refLink(r){let domain='Reference';try{domain=new URL(r.url).hostname.replace(/^www\./,'');}catch{}return `<a class="reference-link" href="${esc(r.url)}" target="_blank" rel="noopener noreferrer"><span class="ref-icon">${icon('file')}</span><span class="ref-text"><strong>${esc(r.title)}</strong><small>${esc(domain)} · ${esc(r.kind||'reference')}${r.published_at?' · Published '+esc(r.published_at):r.year?' · '+esc(r.year):''}${r.revised_at?' · Revised '+esc(r.revised_at):''}${r.review_status?' · '+esc(r.review_status==='unknown'?'Review status unknown':r.review_status):''}</small><small class="reference-status" title="Automated availability check. A successful HTTP response does not verify the source’s content or scientific claims.">${esc(availability(r.url))}</small></span><span class="arrow" aria-hidden="true">↗</span></a>`;}
 
   function related(ids){return `<div class="related-links">${ids.filter(id=>topicMap.has(id)).map(id=>`<a class="related-link" href="#explore/${id}">${esc(topicMap.get(id).name)}</a>`).join('')}</div>`;}
   function shortName(t){const names={'topic-022':'Transformers & attention','topic-003':'Ontologies & knowledge graphs','topic-063':'Retrieval-augmented generation','topic-074':'Neural + symbolic reasoning','topic-073':'Metacognitive monitoring & control','topic-051':'Test-time learning & memory'};return names[t.id]||t.name;}
@@ -112,6 +112,15 @@
   ['search-dialog','about-dialog','glossary-dialog'].forEach(id=>$('#'+id).addEventListener('click',e=>{if(e.target.id===id){const r=e.target.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.target.close();}}));
   const meta=D.meta;
   $('#atlas-credits').textContent=meta.production;
+  const updates = $('#atlas-research-updates');
+  if (D.recentResearchUpdates.length) {
+    updates.hidden = false;
+    for (const update of D.recentResearchUpdates) {
+      const item = document.createElement('li');
+      item.textContent = update.summary + ' Coverage through ' + update.coverageThrough + '.';
+      updates.querySelector('ul').append(item);
+    }
+  }
   $('#atlas-licensing').textContent=meta.licensing;
   $('#atlas-version').textContent='v'+meta.version+' · Snapshot '+meta.snapshot_date;
   $('#atlas-maintainer').textContent='AI ATLAS · Maintained by '+meta.maintainer;

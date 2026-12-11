@@ -28,7 +28,7 @@ jobs:
         with:
           python-version: '3.x'
 
-      # The app has no package dependencies, so there is no install step.
+      - run: npm ci --ignore-scripts
       - name: Generate app data and figure exports
         run: npm run prepare:data
 
