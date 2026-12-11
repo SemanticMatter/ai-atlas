@@ -48,12 +48,13 @@
   function glossaryList(){return `<dl class="glossary-list">${D.glossary.map(g=>`<div><dt>${esc(g.term)}</dt><dd>${esc(g.definition)}</dd></div>`).join('')}</dl>`;}
   function glossaryCard(){return `<section class="glossary-card" aria-labelledby="first-words"><div class="eyebrow">BEFORE YOU BEGIN</div><h2 id="first-words">Six words to start with</h2><p>You will meet these words throughout the Atlas. Open “Six key words” beside any plain-language heading to revisit them.</p>${glossaryList()}</section>`;}
   document.body.insertAdjacentHTML('beforeend',`<dialog id="glossary-dialog" class="glossary-dialog" aria-labelledby="glossary-title"><div class="dialog-title"><span class="eyebrow">A QUICK REFERENCE</span><button class="icon-button" data-action="close-glossary" aria-label="Close glossary">${icon('close')}</button></div><h2 id="glossary-title">Six words to start with</h2>${glossaryList()}</dialog>`);
+  const displayDate=(value,options={dateStyle:'long'})=>new Intl.DateTimeFormat('en-GB',{...options,timeZone:'UTC'}).format(new Date(value+'T00:00:00Z'));
   function topicDetail(id){
     const t=topicMap.get(id);if(!t)return '';
     const journey=D.journeys.find(j=>j.id===state.journey),step=journey?.topics.indexOf(id)??-1,next=step>=0?journey.topics[step+1]:null;
     const category=t.path[t.path.length-1].replace(/ —.*$/,'').replace(/^[1-5] · /,'');
     const mins=Math.max(1,Math.ceil([t.plain,t.detail,t.context,t.example,t.limitation].join(' ').split(/\s+/).length/220));
-    return `<article class="topic-detail" aria-label="${esc(t.name)} topic guide"><div class="topic-detail-header"><div class="topic-detail-top"><span class="badge">${esc(category)}</span><button class="icon-button save-button ${state.saved.includes(id)?'saved':''}" data-action="save" data-id="${id}" aria-label="${state.saved.includes(id)?'Remove from':'Add to'} reading list" aria-pressed="${state.saved.includes(id)}">${icon('bookmark')}</button></div><h2>${esc(shortName(t))}</h2><section class="plain-intro" aria-labelledby="plain-heading"><div class="plain-intro-heading"><h3 id="plain-heading">In plain words</h3><a class="glossary-link" href="#journeys/foundations" data-action="open-glossary" aria-haspopup="dialog">Six key words</a></div><p>${esc(t.plain)}</p></section></div><div class="detail-body"><section class="detail-section"><h3>THE IDEA</h3><p class="topic-lead">${esc(t.detail)}</p><p>${esc(t.context)}</p></section><section class="detail-section example-box"><h3>${icon('bulb')} IN PRACTICE · ILLUSTRATIVE EXAMPLE</h3><p>${esc(t.example||'')}</p></section><section class="detail-section limitation-box"><h3>WHAT TO KEEP IN MIND</h3><p>${esc(t.limitation||'')}</p></section><section class="detail-section"><h3>GO TO THE SOURCE</h3>${(t.refs||[]).map(refLink).join('')}</section><section class="detail-section"><h3>CONNECTED IDEAS</h3>${related(t.related||[])}</section></div><div class="detail-actions"><button class="read-button ${state.read.includes(id)?'done':''}" data-action="read" data-id="${id}" aria-pressed="${state.read.includes(id)}">${icon('circlecheck')}${state.read.includes(id)?'Read':'Mark as read'}</button>${next?`<a class="next-link" href="#explore/${next}">Next in journey →</a>`:`<span class="detail-time">${mins} min read + references</span>`}</div></article>`;
+    return `<article class="topic-detail" aria-label="${esc(t.name)} topic guide"><div class="topic-detail-header"><div class="topic-detail-top"><span class="badge">${esc(category)}</span><button class="icon-button save-button ${state.saved.includes(id)?'saved':''}" data-action="save" data-id="${id}" aria-label="${state.saved.includes(id)?'Remove from':'Add to'} reading list" aria-pressed="${state.saved.includes(id)}">${icon('bookmark')}</button></div><h2>${esc(shortName(t))}</h2>${t.researchCoverageThrough?`<p class="detail-time">Targeted update coverage through ${displayDate(t.researchCoverageThrough)}</p>`:''}<section class="plain-intro" aria-labelledby="plain-heading"><div class="plain-intro-heading"><h3 id="plain-heading">In plain words</h3><a class="glossary-link" href="#journeys/foundations" data-action="open-glossary" aria-haspopup="dialog">Six key words</a></div><p>${esc(t.plain)}</p></section></div><div class="detail-body"><section class="detail-section"><h3>THE IDEA</h3><p class="topic-lead">${esc(t.detail)}</p><p>${esc(t.context)}</p></section><section class="detail-section example-box"><h3>${icon('bulb')} IN PRACTICE · ILLUSTRATIVE EXAMPLE</h3><p>${esc(t.example||'')}</p></section><section class="detail-section limitation-box"><h3>WHAT TO KEEP IN MIND</h3><p>${esc(t.limitation||'')}</p></section><section class="detail-section"><h3>GO TO THE SOURCE</h3>${(t.refs||[]).map(refLink).join('')}</section><section class="detail-section"><h3>CONNECTED IDEAS</h3>${related(t.related||[])}</section></div><div class="detail-actions"><button class="read-button ${state.read.includes(id)?'done':''}" data-action="read" data-id="${id}" aria-pressed="${state.read.includes(id)}">${icon('circlecheck')}${state.read.includes(id)?'Read':'Mark as read'}</button>${next?`<a class="next-link" href="#explore/${next}">Next in journey →</a>`:`<span class="detail-time">${mins} min read + references</span>`}</div></article>`;
   }
   function heroArt(){return `<div class="hero-art"><svg viewBox="0 0 460 330" role="img" aria-label="Five complementary facets: methods, learning, model roles, systems and engineering"><defs><pattern id="hero-grid" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".65" fill="#aebea1" opacity=".5"/></pattern><radialGradient id="node-grad"><stop stop-color="#f2f6e7"/><stop offset="1" stop-color="#d5e2bf"/></radialGradient></defs><rect width="460" height="330" fill="url(#hero-grid)" opacity=".65"/><g fill="none" stroke="#bdcdb0" stroke-width=".8"><ellipse cx="238" cy="166" rx="140" ry="86" transform="rotate(-28 238 166)"/><ellipse cx="238" cy="166" rx="147" ry="66" transform="rotate(40 238 166)"/><ellipse cx="238" cy="166" rx="69" ry="144" transform="rotate(23 238 166)"/><path d="M132 94 238 166 349 110M238 166 312 265M238 166 115 235M238 166 254 35" stroke-dasharray="3 4"/></g><circle cx="238" cy="166" r="49" fill="url(#node-grad)" stroke="#b5c69e" stroke-width=".7"/><circle cx="238" cy="166" r="38" fill="none" stroke="#b5c69e" stroke-width=".6"/><text x="238" y="180" text-anchor="middle" fill="#4d6d35" font-family="Georgia,serif" font-size="39" font-style="italic">ai</text>${[[132,94,'Methods',1],[349,110,'Learning',2],[312,265,'Model roles',3],[115,235,'Systems',4],[254,35,'Engineering',5]].map(([x,y,n,f])=>`<a href="#explore?facet=${f}" aria-label="Explore ${n}"><circle cx="${x}" cy="${y}" r="7" fill="#e5edda" stroke="#8fae6f"/><circle cx="${x}" cy="${y}" r="2" fill="#7e9b60"/><rect x="${x-40}" y="${y+14}" width="80" height="23" rx="11" fill="#f4f7ed" stroke="#dde6d1"/><text x="${x}" y="${y+29}" text-anchor="middle" fill="#7b9067" font-family="Arial,sans-serif" font-size="9">${n}</text></a>`).join('')}<g fill="#a3b68c"><circle cx="316" cy="54" r="2"/><circle cx="382" cy="202" r="2"/><circle cx="184" cy="295" r="2"/><circle cx="90" cy="159" r="2"/></g></svg><span class="art-caption">DISTINCT FACETS. SHARED POSSIBILITIES.</span></div>`;}
   function treeHtml(node,selected,depth=0){if(!node.children){const t=topicMap.get(node.id);return `<button class="topic-row ${node.id===selected?'selected':''}" data-action="select-topic" data-id="${node.id}" ${node.id===selected?'aria-current="true"':''}>${esc(t.name)}${state.read.includes(node.id)?'<span class="check" aria-label="Read">✓</span>':'<span class="topic-arrow" aria-hidden="true">↗</span>'}</button>`;}const has=(n)=>n.id===selected||(n.children||[]).some(has);const count=(n)=>n.children?n.children.reduce((v,c)=>v+count(c),0):1;return `<details class="tree-node" ${has(node)?'open':''}><summary><span class="chev">${icon('chevron')}</span>${esc(node.name)}<span class="branch-num">${count(node)}</span></summary><div class="tree-children">${node.children.map(n=>treeHtml(n,selected,depth+1)).join('')}</div></details>`;}
@@ -106,25 +107,34 @@
     if(a==='history-view'){historyView=b.dataset.view;route();}
     if(a==='start-journey'){const j=D.journeys.find(j=>j.id===id);if(j){state.journey=id;revealTopic=true;persist();location.hash='explore/'+(j.topics.find(t=>!state.read.includes(t))||j.topics[0]);}}
     if(a==='open-glossary'){e.preventDefault();$('#glossary-dialog').showModal();}if(a==='close-glossary')$('#glossary-dialog').close();
-    if(a==='about')$('#about-dialog').showModal();if(a==='close-about')$('#about-dialog').close();
+    if(a==='about'){e.preventDefault();$('#about-dialog').showModal();$('#atlas-research-title').focus();}if(a==='close-about')$('#about-dialog').close();
     if(a==='close-search'||a==='search-result')$('#search-dialog').close();
   });
   ['search-dialog','about-dialog','glossary-dialog'].forEach(id=>$('#'+id).addEventListener('click',e=>{if(e.target.id===id){const r=e.target.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.target.close();}}));
   const meta=D.meta;
   $('#atlas-credits').textContent=meta.production;
   const updates = $('#atlas-research-updates');
-  if (D.recentResearchUpdates.length) {
-    updates.hidden = false;
-    for (const update of D.recentResearchUpdates) {
-      const item = document.createElement('li');
-      item.textContent = update.summary + ' Coverage through ' + update.coverageThrough + '.';
-      updates.querySelector('ul').append(item);
-    }
+  const latest = D.recentResearchUpdates[0];
+  const snapshot = 'Comprehensive snapshot: ' + displayDate(meta.snapshot_date);
+  const freshness = $('#atlas-freshness');
+  freshness.dateTime = latest?.coverageThrough ?? meta.snapshot_date;
+  freshness.textContent = displayDate(freshness.dateTime,{month:'long',year:'numeric'});
+  $('#atlas-coverage').textContent = latest ? 'Targeted coverage through ' + displayDate(latest.coverageThrough) : '';
+  $('#atlas-coverage').hidden = !latest;
+  $('#atlas-snapshot').textContent = snapshot;
+  const details = latest
+    ? 'Latest targeted update coverage: ' + displayDate(latest.coverageFrom) + ' – ' + displayDate(latest.coverageThrough) + '. '
+    : 'No targeted research updates have been accepted. ';
+  $('#atlas-research-dates').textContent = details + snapshot + '. Software version ' + meta.version + '.';
+  for (const update of D.recentResearchUpdates) {
+    const item = document.createElement('li');
+    item.textContent = update.summary + ' Coverage: ' + displayDate(update.coverageFrom) + ' – ' + displayDate(update.coverageThrough) + '.';
+    updates.querySelector('ul').append(item);
   }
   $('#atlas-licensing').textContent=meta.licensing;
-  $('#atlas-version').textContent='v'+meta.version+' · Snapshot '+meta.snapshot_date;
+  $('#atlas-version').textContent=(latest?'Targeted coverage through '+displayDate(latest.coverageThrough)+' · ':'')+snapshot+' · Software v'+meta.version;
   $('#atlas-maintainer').textContent='AI ATLAS · Maintained by '+meta.maintainer;
   const audit=D.linkAudit;
-  $('#atlas-link-audit').textContent=audit?'HTTP audit completed '+audit.finished_at.replace('T',' ').replace('+00:00',' UTC')+'. '+Object.entries(audit.counts).map(([k,v])=>v+' '+k.replaceAll('_',' ')).join(' · ')+'.':'No HTTP audit is included in this build.';
+  $('#atlas-link-audit').textContent=audit?'Latest reference availability audit: '+audit.finished_at.replace('T',' ').replace('+00:00',' UTC')+'. '+Object.entries(audit.counts).map(([k,v])=>v+' '+k.replaceAll('_',' ')).join(' · ')+'.':'No HTTP audit is included in this build.';
   window.addEventListener('hashchange',route);route();
 })();

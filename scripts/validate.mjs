@@ -53,8 +53,15 @@ assert.deepEqual(counts,audit.counts);assert.equal(counts.not_found||0,0,'Confir
 assert.equal(counts.security_rejected||0,0,"Security-rejected references require resolution");
 assert.equal(file('content/link-checks.json'),file('dist/link-checks.json'));
 new vm.Script(file('dist/app.js'));
+const displayDate=value=>new Intl.DateTimeFormat('en-GB',{dateStyle:'long',timeZone:'UTC'}).format(new Date(value+'T00:00:00Z'));
+const latest=d.recentResearchUpdates[0];
+const freshness=[
+ latest&&'Latest targeted update coverage: '+displayDate(latest.coverageFrom)+' – '+displayDate(latest.coverageThrough),
+ 'Comprehensive snapshot: '+displayDate(d.meta.snapshot_date),
+].filter(Boolean).join(' · ');
 for(const f of ['tree','history']){
- const html=file(`dist/figures/${f}.html`);assert.ok(html.length>1000&&!/\/\*__[A-Z_]+__\*\//.test(html));
+ const html=file(`dist/figures/${f}.html`);
+ assert.ok(html.includes('data-research-freshness>'+freshness+'</div>'), f+' research dates must match app data');assert.ok(html.length>1000&&!/\/\*__[A-Z_]+__\*\//.test(html));
  assert.ok(html.includes('data-figure-root')&&!html.includes('<iframe'),'Figures must be direct standalone documents');
  for(const script of html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/g))new vm.Script(script[1]);
  for(const id of f==='tree'?ids:nodes)assert.ok(html.includes(`"id":"${id}"`),`${f} missing ${id}`);
