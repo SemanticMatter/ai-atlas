@@ -1,0 +1,215 @@
+{
+  "schema_version": 1,
+  "id": "2026-12-28-rules-operators-skills",
+  "created_at": "2026-12-28T07:48:29Z",
+  "coverage": {
+    "from": "2026-11-28",
+    "through": "2026-12-28"
+  },
+  "base_commit": "c6d17e14fb8515534ef1ee1169acbefc5060097b",
+  "summary": "Catch-up editorial proposal covering declarative RDF inference, neural operator rollout consistency, scientific agent skill reuse and temporal conformal calibration.",
+  "limitations": "Targeted discovery across the five facets, not exhaustive. Primary abstracts and the CASCADE article results were checked; no independent experimental replication or engine conformance tests. The conformal paper predates the interval but its December conference listing is relevant. No comprehensive snapshot change.",
+  "excluded": [
+    "New SPARQL query and protocol drafts were not added because the existing query guide already covers the relevant mechanism and no material educational change was established.",
+    "Recent vendor announcements and agent benchmarks were not selected in preference to more directly educational primary evidence.",
+    "Continual reinforcement learning and neuromorphic continual learning candidates retrieved were dated October and no material December revision was established."
+  ],
+  "sources": [
+    {
+      "id": "sparql-rl",
+      "title": "SPARQL 1.2 RL",
+      "authors": [
+        "W3C Data Shapes Working Group"
+      ],
+      "revised_at": "2026-12-22",
+      "url": "https://www.w3.org/TR/2026/WD-sparql12-rl-20261222/",
+      "source_type": "standard",
+      "review_status": "draft",
+      "evidence_locator": "Abstract; Status of This Document",
+      "relevance": "Concrete example of declarative inference over RDF.",
+      "limitations": "Working Draft, not a final Recommendation; implementation support not verified."
+    },
+    {
+      "id": "semigroup",
+      "title": "Semigroup-Consistent Neural Operators for Long-Horizon Prediction",
+      "authors": [
+        "Muhammad Waasif Nadeem",
+        "Jephte Abijuru",
+        "Mayank Nagda",
+        "Phil Ostheimer",
+        "Yannick Werner",
+        "Akashdeep Kamra",
+        "Artur Widera",
+        "Marius Kloft",
+        "Sophie Fellenz"
+      ],
+      "published_at": "2026-12-09",
+      "url": "https://arxiv.org/abs/2612.15344",
+      "arxiv_id": "2612.15344",
+      "source_type": "paper",
+      "review_status": "preprint",
+      "evidence_locator": "arXiv abstract, composition defect and anchored training results",
+      "relevance": "Explains why one-step accuracy does not establish long-horizon accuracy.",
+      "limitations": "Reported experiments cover six PDEBench tasks; no general stability guarantee or independent replication established."
+    },
+    {
+      "id": "cascade",
+      "title": "Cumulative agentic skill creation through autonomous development and evolution",
+      "authors": [
+        "Xu Huang",
+        "Junwu Chen",
+        "Yuxing Fei",
+        "Zhuohan Li",
+        "Philippe Schwaller",
+        "Gerbrand Ceder"
+      ],
+      "published_at": "2026-12-16",
+      "url": "https://www.nature.com/articles/s42256-026-01350-5",
+      "doi": "10.1038/s42256-026-01350-5",
+      "source_type": "paper",
+      "review_status": "peer-reviewed",
+      "evidence_locator": "Results, CASCADE architecture; Methods, Benchmark tests; Discussion",
+      "relevance": "Illustrates reuse of executable skills across scientific agent tasks.",
+      "limitations": "Benchmark and demonstrations focus on materials science and chemistry; do not establish general autonomous reliability."
+    },
+    {
+      "id": "conformal-pde",
+      "title": "Conformal Prediction for Time-Dependent PDEs",
+      "authors": [
+        "Joshua Stiller",
+        "Annika Schneider",
+        "Eyke Hüllermeier"
+      ],
+      "published_at": "2026-11-05",
+      "url": "https://arxiv.org/abs/2611.08409",
+      "arxiv_id": "2611.08409",
+      "source_type": "paper",
+      "review_status": "preprint",
+      "evidence_locator": "arXiv abstract; MCML publication record SSH26 lists NeurIPS 2026, proceedings pending",
+      "relevance": "Concrete limitations of calibration under temporal distribution changes.",
+      "limitations": "Weighted coverage results require specific conditions; not a universal guarantee. Conference listing checked but final proceedings not verified."
+    }
+  ],
+  "operations": [
+    {
+      "id": "sparql-rl-ref",
+      "type": "add-reference",
+      "topic": "topic-002",
+      "source": "sparql-rl",
+      "rationale": "Concrete example of declarative inference over RDF.",
+      "evidence": [
+        {
+          "source": "sparql-rl",
+          "claim": "The draft defines a Datalog-style language that generates RDF data by evaluating declarative rules.",
+          "assessment": "The official abstract and status support this distinction without implying final standard status."
+        }
+      ]
+    },
+    {
+      "id": "sparql-rl-context",
+      "type": "replace-topic",
+      "topic": "topic-002",
+      "field": "context",
+      "expected": "Logical reasoning operates on statements with formally defined meanings. A theorem prover searches for a derivation from assumptions, while a satisfiability solver asks whether constraints can all hold at once. Program synthesis adds a construction problem: find a program that meets a specification or matches examples. These methods are useful when correctness can be stated precisely, such as checking access rules, finding a schedule, or verifying a small software component. A neural model can propose candidate steps, while a symbolic checker determines whether those steps follow the specified rules.",
+      "value": "Logical reasoning operates on statements with formally defined meanings. A theorem prover searches for a derivation from assumptions, while a satisfiability solver asks whether constraints can all hold at once. Program synthesis adds a construction problem: find a program that meets a specification or matches examples. These methods are useful when correctness can be stated precisely, such as checking access rules, finding a schedule, or verifying a small software component. A neural model can propose candidate steps, while a symbolic checker determines whether those steps follow the specified rules. The SPARQL 1.2 RL Working Draft illustrates declarative rule evaluation over RDF graphs. Rules derive additional statements from input data, rather than merely retrieving stored statements. The draft is still evolving.",
+      "rationale": "Concrete example of declarative inference over RDF.",
+      "evidence": [
+        {
+          "source": "sparql-rl",
+          "claim": "The draft defines a Datalog-style language that generates RDF data by evaluating declarative rules.",
+          "assessment": "The official abstract and status support this distinction without implying final standard status."
+        }
+      ]
+    },
+    {
+      "id": "semigroup-ref",
+      "type": "add-reference",
+      "topic": "topic-062",
+      "source": "semigroup",
+      "rationale": "Explains why one-step accuracy does not establish long-horizon accuracy.",
+      "evidence": [
+        {
+          "source": "semigroup",
+          "claim": "The authors identify a composition defect independent of one-step error and report lower rollout error with anchored consistency training.",
+          "assessment": "The abstract supports the distinction and reports results on six PDEBench tasks, not universal stability."
+        }
+      ]
+    },
+    {
+      "id": "semigroup-context",
+      "type": "replace-topic",
+      "topic": "topic-062",
+      "field": "context",
+      "expected": "Neural operators learn mappings between functions, such as a mapping from a spatial coefficient field and boundary conditions to a solution field. Training across many simulated or observed cases can produce a surrogate that evaluates new cases quickly. This differs from fitting one solution at a set of coordinates. Operator-learning architectures aim to represent relationships that are less tied to a particular discretization, although practical generalization still needs testing. They are useful for repeated analyses, inverse problems, or optimization where running a full numerical solver for every candidate would be expensive.",
+      "value": "Neural operators learn mappings between functions, such as a mapping from a spatial coefficient field and boundary conditions to a solution field. Training across many simulated or observed cases can produce a surrogate that evaluates new cases quickly. This differs from fitting one solution at a set of coordinates. Operator-learning architectures aim to represent relationships that are less tied to a particular discretization, although practical generalization still needs testing. They are useful for repeated analyses, inverse problems, or optimization where running a full numerical solver for every candidate would be expensive. For time-dependent simulations, accurate individual prediction steps can still accumulate errors over repeated steps. Recent research studies training that encourages predictions over longer intervals to agree with composed shorter predictions. Long-horizon performance must be evaluated separately.",
+      "rationale": "Explains why one-step accuracy does not establish long-horizon accuracy.",
+      "evidence": [
+        {
+          "source": "semigroup",
+          "claim": "The authors identify a composition defect independent of one-step error and report lower rollout error with anchored consistency training.",
+          "assessment": "The abstract supports the distinction and reports results on six PDEBench tasks, not universal stability."
+        }
+      ]
+    },
+    {
+      "id": "cascade-ref",
+      "type": "add-reference",
+      "topic": "topic-066",
+      "source": "cascade",
+      "rationale": "Illustrates reuse of executable skills across scientific agent tasks.",
+      "evidence": [
+        {
+          "source": "cascade",
+          "claim": "CASCADE accumulates executable skills and evaluates their reuse across tasks and model backbones.",
+          "assessment": "The journal article describes skill memory and controlled benchmark comparisons; its demonstrations remain domain-specific."
+        }
+      ]
+    },
+    {
+      "id": "cascade-context",
+      "type": "replace-topic",
+      "topic": "topic-066",
+      "field": "context",
+      "expected": "A tool-using agent places a model inside an action-and-observation loop. The model selects a tool or action, receives its result, and uses that observation to decide what to do next. Tools can expose search, calculation, code execution, or application operations. The surrounding controller defines available tools, permissions, budgets, and stopping conditions. This pattern is useful when a task requires information or actions beyond a model's own parameters. Agentic behaviour is therefore a property of the assembled system; a capable language model alone does not establish reliable execution of a multistep task.",
+      "value": "A tool-using agent places a model inside an action-and-observation loop. The model selects a tool or action, receives its result, and uses that observation to decide what to do next. Tools can expose search, calculation, code execution, or application operations. The surrounding controller defines available tools, permissions, budgets, and stopping conditions. This pattern is useful when a task requires information or actions beyond a model's own parameters. Agentic behaviour is therefore a property of the assembled system; a capable language model alone does not establish reliable execution of a multistep task. Some research systems also construct and retain executable skills rather than relying only on predefined tools. CASCADE demonstrates this approach on materials science and chemistry tasks. Reusing a skill does not remove the need to check its assumptions and execution.",
+      "rationale": "Illustrates reuse of executable skills across scientific agent tasks.",
+      "evidence": [
+        {
+          "source": "cascade",
+          "claim": "CASCADE accumulates executable skills and evaluates their reuse across tasks and model backbones.",
+          "assessment": "The journal article describes skill memory and controlled benchmark comparisons; its demonstrations remain domain-specific."
+        }
+      ]
+    },
+    {
+      "id": "conformal-pde-ref",
+      "type": "add-reference",
+      "topic": "topic-083",
+      "source": "conformal-pde",
+      "rationale": "Concrete limitations of calibration under temporal distribution changes.",
+      "evidence": [
+        {
+          "source": "conformal-pde",
+          "claim": "The paper establishes limitations on coverage for time-dependent PDEs and describes conditional weighted calibration results.",
+          "assessment": "The preprint abstract supports this scoped example; the institutional record lists the conference but final proceedings were not verified."
+        }
+      ]
+    },
+    {
+      "id": "conformal-pde-context",
+      "type": "replace-topic",
+      "topic": "topic-083",
+      "field": "context",
+      "expected": "Conformal prediction turns a model's outputs and calibration data into prediction sets or intervals with a stated coverage target under specified assumptions. Standard split conformal methods rely on exchangeability between calibration and future examples and provide marginal coverage, not a guarantee for each individual case. Selective prediction takes a different but complementary approach: the system can decline to answer when a decision rule indicates excessive uncertainty. Both make uncertainty operational by changing what the system returns. Their usefulness depends on how informative the resulting sets are and how costly abstentions become.",
+      "value": "Conformal prediction turns a model's outputs and calibration data into prediction sets or intervals with a stated coverage target under specified assumptions. Standard split conformal methods rely on exchangeability between calibration and future examples and provide marginal coverage, not a guarantee for each individual case. Selective prediction takes a different but complementary approach: the system can decline to answer when a decision rule indicates excessive uncertainty. Both make uncertainty operational by changing what the system returns. Their usefulness depends on how informative the resulting sets are and how costly abstentions become. Time-dependent physical simulations illustrate why calibration may fail as the prediction horizon changes. Research on partial differential equations identifies settings where ordinary coverage guarantees break down and studies weighted calibration under specific conditions.",
+      "rationale": "Concrete limitations of calibration under temporal distribution changes.",
+      "evidence": [
+        {
+          "source": "conformal-pde",
+          "claim": "The paper establishes limitations on coverage for time-dependent PDEs and describes conditional weighted calibration results.",
+          "assessment": "The preprint abstract supports this scoped example; the institutional record lists the conference but final proceedings were not verified."
+        }
+      ]
+    }
+  ]
+}
