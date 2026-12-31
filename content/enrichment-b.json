@@ -431,7 +431,7 @@
   },
   {
     "id": "topic-062",
-    "context": "Neural operators learn mappings between functions, such as a mapping from a spatial coefficient field and boundary conditions to a solution field. Training across many simulated or observed cases can produce a surrogate that evaluates new cases quickly. This differs from fitting one solution at a set of coordinates. Operator-learning architectures aim to represent relationships that are less tied to a particular discretization, although practical generalization still needs testing. They are useful for repeated analyses, inverse problems, or optimization where running a full numerical solver for every candidate would be expensive.",
+    "context": "Neural operators learn mappings between functions, such as a mapping from a spatial coefficient field and boundary conditions to a solution field. Training across many simulated or observed cases can produce a surrogate that evaluates new cases quickly. This differs from fitting one solution at a set of coordinates. Operator-learning architectures aim to represent relationships that are less tied to a particular discretization, although practical generalization still needs testing. They are useful for repeated analyses, inverse problems, or optimization where running a full numerical solver for every candidate would be expensive. For time-dependent simulations, accurate individual prediction steps can still accumulate errors over repeated steps. Recent research studies training that encourages predictions over longer intervals to agree with composed shorter predictions. Long-horizon performance must be evaluated separately.",
     "example": "A surrogate is trained on many flow simulations with varying inlet conditions. Engineers use it to screen candidate configurations, then rerun shortlisted designs with a trusted solver. Tests vary both the operating regime and mesh resolution to check which improvements actually generalize.",
     "limitation": "Fast evaluation does not establish accuracy outside the training distribution or at every resolution. Error, conservation behaviour, and performance on difficult regimes must be assessed before replacing a trusted numerical workflow.",
     "refs": [
@@ -439,6 +439,14 @@
         "title": "Fourier Neural Operator for Parametric Partial Differential Equations",
         "url": "https://arxiv.org/abs/2010.08895",
         "kind": "paper"
+      },
+      {
+        "title": "Semigroup-Consistent Neural Operators for Long-Horizon Prediction",
+        "url": "https://arxiv.org/abs/2612.15344",
+        "kind": "paper",
+        "review_status": "preprint",
+        "published_at": "2026-12-09",
+        "arxiv_id": "2612.15344"
       }
     ],
     "related": [
@@ -534,7 +542,7 @@
   },
   {
     "id": "topic-066",
-    "context": "A tool-using agent places a model inside an action-and-observation loop. The model selects a tool or action, receives its result, and uses that observation to decide what to do next. Tools can expose search, calculation, code execution, or application operations. The surrounding controller defines available tools, permissions, budgets, and stopping conditions. This pattern is useful when a task requires information or actions beyond a model's own parameters. Agentic behaviour is therefore a property of the assembled system; a capable language model alone does not establish reliable execution of a multistep task.",
+    "context": "A tool-using agent places a model inside an action-and-observation loop. The model selects a tool or action, receives its result, and uses that observation to decide what to do next. Tools can expose search, calculation, code execution, or application operations. The surrounding controller defines available tools, permissions, budgets, and stopping conditions. This pattern is useful when a task requires information or actions beyond a model's own parameters. Agentic behaviour is therefore a property of the assembled system; a capable language model alone does not establish reliable execution of a multistep task. Some research systems also construct and retain executable skills rather than relying only on predefined tools. CASCADE demonstrates this approach on materials science and chemistry tasks. Reusing a skill does not remove the need to check its assumptions and execution.",
     "example": "An engineering assistant receives a question about an asset, retrieves its record, runs a calculation, and presents the result with the inputs used. If a required measurement is missing, the controller requires clarification instead of allowing the agent to invent a value.",
     "limitation": "A plausible plan can still call the wrong tool, misread a result, or compound errors across steps. Tool permissions, observable outcomes, bounded retries, and clear completion criteria matter as much as model fluency.",
     "refs": [
@@ -542,6 +550,14 @@
         "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
         "url": "https://arxiv.org/abs/2210.03629",
         "kind": "paper"
+      },
+      {
+        "title": "Cumulative agentic skill creation through autonomous development and evolution",
+        "url": "https://www.nature.com/articles/s42256-026-01350-5",
+        "kind": "paper",
+        "review_status": "peer-reviewed",
+        "published_at": "2026-12-16",
+        "doi": "10.1038/s42256-026-01350-5"
       }
     ],
     "related": [
@@ -910,7 +926,7 @@
   },
   {
     "id": "topic-083",
-    "context": "Conformal prediction turns a model's outputs and calibration data into prediction sets or intervals with a stated coverage target under specified assumptions. Standard split conformal methods rely on exchangeability between calibration and future examples and provide marginal coverage, not a guarantee for each individual case. Selective prediction takes a different but complementary approach: the system can decline to answer when a decision rule indicates excessive uncertainty. Both make uncertainty operational by changing what the system returns. Their usefulness depends on how informative the resulting sets are and how costly abstentions become.",
+    "context": "Conformal prediction turns a model's outputs and calibration data into prediction sets or intervals with a stated coverage target under specified assumptions. Standard split conformal methods rely on exchangeability between calibration and future examples and provide marginal coverage, not a guarantee for each individual case. Selective prediction takes a different but complementary approach: the system can decline to answer when a decision rule indicates excessive uncertainty. Both make uncertainty operational by changing what the system returns. Their usefulness depends on how informative the resulting sets are and how costly abstentions become. Time-dependent physical simulations illustrate why calibration may fail as the prediction horizon changes. Research on partial differential equations identifies settings where ordinary coverage guarantees break down and studies weighted calibration under specific conditions.",
     "example": "A regression system returns an interval for predicted energy demand instead of a single number. Operators evaluate the proportion of future observations inside those intervals and their width. If operating conditions shift, they reassess the calibration assumptions before relying on the previous coverage target.",
     "limitation": "A nominal coverage level does not guarantee useful precision or correctness for every case or subgroup. Distribution shift can invalidate standard assumptions, and overly broad sets may be technically valid but operationally unhelpful.",
     "refs": [
@@ -918,6 +934,14 @@
         "title": "A Gentle Introduction to Conformal Prediction and Distribution-Free Uncertainty Quantification",
         "url": "https://arxiv.org/abs/2107.07511",
         "kind": "paper"
+      },
+      {
+        "title": "Conformal Prediction for Time-Dependent PDEs",
+        "url": "https://arxiv.org/abs/2611.08409",
+        "kind": "paper",
+        "review_status": "preprint",
+        "published_at": "2026-11-05",
+        "arxiv_id": "2611.08409"
       }
     ],
     "related": [

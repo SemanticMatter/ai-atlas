@@ -1,171 +1,22 @@
 {
   "schema_version": 2,
   "refreshed_urls": [
-    "https://aclanthology.org/N19-1423/",
-    "https://aima.cs.berkeley.edu/4th-ed/slides-pdf/chapter01.pdf",
-    "https://artint.info/3e/html/ArtInt3e.Ch11.html",
-    "https://artint.info/3e/html/ArtInt3e.Ch3.html",
-    "https://artint.info/3e/html/ArtInt3e.Ch5.S3.html",
-    "https://artint.info/3e/html/ArtInt3e.Ch5.html",
-    "https://artint.info/3e/html/ArtInt3e.Ch6.html",
-    "https://artint.info/3e/html/ArtInt3e.Ch9.html",
-    "https://arxiv.org/abs/1011.0686",
-    "https://arxiv.org/abs/1112.5745",
-    "https://arxiv.org/abs/1206.6389",
-    "https://arxiv.org/abs/1312.5602",
-    "https://arxiv.org/abs/1312.6114",
-    "https://arxiv.org/abs/1406.1078",
-    "https://arxiv.org/abs/1406.2661",
-    "https://arxiv.org/abs/1412.6572",
-    "https://arxiv.org/abs/1503.02531",
-    "https://arxiv.org/abs/1505.07818",
-    "https://arxiv.org/abs/1506.02626",
-    "https://arxiv.org/abs/1509.03580",
-    "https://arxiv.org/abs/1601.06759",
-    "https://arxiv.org/abs/1602.04938",
-    "https://arxiv.org/abs/1602.05629",
-    "https://arxiv.org/abs/1604.00772",
-    "https://arxiv.org/abs/1607.00133",
-    "https://arxiv.org/abs/1609.02907",
-    "https://arxiv.org/abs/1610.02413",
-    "https://arxiv.org/abs/1610.07524",
-    "https://arxiv.org/abs/1612.00796",
-    "https://arxiv.org/abs/1702.01135",
-    "https://arxiv.org/abs/1703.03400",
-    "https://arxiv.org/abs/1705.07874",
-    "https://arxiv.org/abs/1705.08500",
-    "https://arxiv.org/abs/1706.02275",
-    "https://arxiv.org/abs/1706.03762",
-    "https://arxiv.org/abs/1706.04599",
-    "https://arxiv.org/abs/1706.05098",
-    "https://arxiv.org/abs/1711.10561",
-    "https://arxiv.org/abs/1712.01815",
-    "https://arxiv.org/abs/1712.05877",
-    "https://arxiv.org/abs/1803.09010",
-    "https://arxiv.org/abs/1803.10122",
-    "https://arxiv.org/abs/1807.02811",
-    "https://arxiv.org/abs/1901.04085",
-    "https://arxiv.org/abs/1901.08746",
-    "https://arxiv.org/abs/1907.05600",
-    "https://arxiv.org/abs/1908.10084",
-    "https://arxiv.org/abs/1911.08265",
-    "https://arxiv.org/abs/1912.01603",
-    "https://arxiv.org/abs/2001.08361",
-    "https://arxiv.org/abs/2002.05709",
-    "https://arxiv.org/abs/2005.01643",
-    "https://arxiv.org/abs/2005.11401",
-    "https://arxiv.org/abs/2005.14165",
-    "https://arxiv.org/abs/2006.11239",
-    "https://arxiv.org/abs/2010.08895",
-    "https://arxiv.org/abs/2011.13456",
-    "https://arxiv.org/abs/2012.13635",
-    "https://arxiv.org/abs/2101.03961",
-    "https://arxiv.org/abs/2103.00020",
-    "https://arxiv.org/abs/2106.09685",
-    "https://arxiv.org/abs/2107.07511",
-    "https://arxiv.org/abs/2108.07258",
-    "https://arxiv.org/abs/2111.00396",
-    "https://arxiv.org/abs/2201.11903",
-    "https://arxiv.org/abs/2203.02155",
-    "https://arxiv.org/abs/2203.11171",
-    "https://arxiv.org/abs/2203.15556",
-    "https://arxiv.org/abs/2207.05221",
-    "https://arxiv.org/abs/2207.07048",
-    "https://arxiv.org/abs/2210.02747",
-    "https://arxiv.org/abs/2210.03629",
-    "https://arxiv.org/abs/2211.09110",
-    "https://arxiv.org/abs/2211.17192",
-    "https://arxiv.org/abs/2212.04356",
-    "https://arxiv.org/abs/2212.08073",
-    "https://arxiv.org/abs/2302.12173",
-    "https://arxiv.org/abs/2303.11366",
-    "https://arxiv.org/abs/2305.01582",
-    "https://arxiv.org/abs/2305.10601",
-    "https://arxiv.org/abs/2305.18290",
-    "https://arxiv.org/abs/2305.18323",
-    "https://arxiv.org/abs/2305.20050",
-    "https://arxiv.org/abs/2307.15818",
-    "https://arxiv.org/abs/2308.08155",
-    "https://arxiv.org/abs/2309.06180",
-    "https://arxiv.org/abs/2312.00752",
-    "https://arxiv.org/abs/2404.14219",
-    "https://arxiv.org/abs/2404.16130",
-    "https://arxiv.org/abs/2406.04093",
-    "https://arxiv.org/abs/2407.04620",
-    "https://arxiv.org/abs/2408.03314",
-    "https://arxiv.org/abs/2501.00663",
-    "https://arxiv.org/abs/2501.12948",
-    "https://arxiv.org/abs/2502.09992",
-    "https://arxiv.org/abs/2506.09985",
-    "https://arxiv.org/abs/2506.13131",
-    "https://arxiv.org/abs/2602.21198",
-    "https://arxiv.org/abs/2606.19475",
-    "https://botorch.org/docs/overview",
-    "https://cormack.uwaterloo.ca/cormacksigir09-rrf.pdf",
+    "https://arxiv.org/abs/2611.08409",
+    "https://arxiv.org/abs/2612.15344",
     "https://cs.nju.edu.cn/zhouzh/zhouzh.files/publication/icdm08b.pdf",
-    "https://cs.nyu.edu/~yann/2010f-G22-2565-001/diglib/lecun-06.pdf",
-    "https://d2l.ai/chapter_recurrent-neural-networks/rnn.html",
-    "https://deap.readthedocs.io/en/master/overview.html",
     "https://deepmind.google/blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/",
     "https://deepmind.google/blog/alphageometry-an-olympiad-level-ai-system-for-geometry/",
     "https://deepmind.google/models/genie/",
-    "https://doi.org/10.1038/nature16961",
-    "https://doi.org/10.3233/AIC-1994-7104",
-    "https://gaussianprocess.org/gpml/",
-    "https://genai.owasp.org/llmrisk/llm01-prompt-injection/",
-    "https://igi-web.tugraz.at/PDF/85a.pdf",
-    "https://link.springer.com/article/10.1007/BF00994018",
-    "https://link.springer.com/article/10.1023/A:1010933404324",
-    "https://liphy-annuaire.univ-grenoble-alpes.fr/pages_personnelles/bahram_houchmandzadeh/biblio/Zadeh_FuzzySetTheory_1965.pdf",
-    "https://microsoft.github.io/z3guide/docs/logic/intro/",
-    "https://mitpress.mit.edu/9780262581110/adaptation-in-natural-and-artificial-systems/",
-    "https://ml.jku.at/publications/older/2604.pdf",
-    "https://onlinelibrary.wiley.com/doi/10.1207/s15516709cog1402_1",
-    "https://papers.neurips.cc/paper_files/paper/1990/hash/d9fc5b73a8d78fad3d6dffe419384e70-Abstract.html",
-    "https://people.cs.umass.edu/~barto/courses/cs687/Sutton-Precup-Singh-AIJ99.pdf",
-    "https://people.duke.edu/~hpgavin/SystemID/References/Kalman-JBE-1960.pdf",
-    "https://proceedings.mlr.press/v37/sohl-dickstein15.html",
-    "https://proceedings.neurips.cc/paper/2012/hash/c399862d3b9d6b76c8436e924a68c45b-Abstract.html",
-    "https://proceedings.neurips.cc/paper_files/paper/2025/hash/4309616aaed8e848009bc4a7ef73b493-Abstract-Conference.html",
-    "https://pyro.ai/examples/intro_long.html",
     "https://research.google/blog/introducing-nested-learning-a-new-ml-paradigm-for-continual-learning/",
     "https://research.google/pubs/solving-olympiad-geometry-without-human-demonstrations/",
-    "https://reservoirpy.readthedocs.io/en/latest/user_guide/quickstart.html",
-    "https://scikit-learn.org/stable/common_pitfalls.html",
-    "https://scikit-learn.org/stable/modules/clustering.html",
-    "https://scikit-learn.org/stable/modules/decomposition.html",
-    "https://scikit-learn.org/stable/modules/ensemble.html",
-    "https://scikit-learn.org/stable/modules/gaussian_process.html",
-    "https://scikit-learn.org/stable/modules/linear_model.html",
-    "https://scikit-learn.org/stable/modules/neighbors.html",
-    "https://scikit-learn.org/stable/modules/neural_networks_supervised.html",
-    "https://scikit-learn.org/stable/modules/outlier_detection.html",
-    "https://scikit-learn.org/stable/modules/semi_supervised.html",
-    "https://scikit-learn.org/stable/modules/svm.html",
-    "https://scikit-learn.org/stable/supervised_learning.html",
-    "https://scikit-learn.org/stable/unsupervised_learning.html",
-    "https://scikit-learn.org/stable/user_guide.html",
-    "https://sites.engineering.ucsb.edu/~jbraw/mpc/",
-    "https://snntorch.readthedocs.io/en/latest/tutorials/index.html",
-    "https://spinningup.openai.com/en/latest/spinningup/rl_intro2.html",
-    "https://www.columbia.edu/cu/biology/courses/w4070/Reading_List_Yuste/haas_04.pdf",
-    "https://www.cse.iitb.ac.in/~soumen/readings/papers/Friedman1999GreedyFuncApprox.pdf",
-    "https://www.elastic.co/docs/solutions/search/hybrid-search",
-    "https://www.mathworks.com/help/fuzzy/foundations-of-fuzzy-logic.html",
-    "https://www.sbert.net/examples/sentence_transformer/applications/retrieve_rerank/README.html",
-    "https://www.stats.ox.ac.uk/~doucet/doucet_johansen_tutorialPF2011.pdf",
-    "https://www.w3.org/TR/2026/DNOTE-rdf12-primer-20261204/",
-    "https://www.w3.org/TR/2026/WD-sparql12-query-20261201/",
-    "https://www.w3.org/TR/owl2-primer/",
-    "https://www.w3.org/TR/prov-overview/",
-    "https://www.w3.org/TR/shacl/",
-    "https://www.w3.org/TR/sparql11-query/"
+    "https://www.nature.com/articles/s42256-026-01350-5",
+    "https://www.w3.org/TR/2026/WD-sparql12-rl-20261222/"
   ],
-  "started_at": "2026-12-11T13:00:09+00:00",
-  "finished_at": "2026-12-11T13:01:11+00:00",
+  "started_at": "2026-12-31T21:01:40+00:00",
+  "finished_at": "2026-12-31T21:01:44+00:00",
   "checker_version": "2.0.0",
   "scope": "Automated HTTP reachability. Status 2xx does not verify title, authorship, content, relevance, accessibility or scientific correctness. Access restrictions and network failures are unresolved, not broken-link findings.",
-  "reference_set_sha256": "ded09cb02892e57258dd23908d4549a3e2aefd23944e69ed6a3716a76fa9b312",
+  "reference_set_sha256": "a4cac472bd3ec17222b3a7969d50e0dd8fd47954e2493933d8852272294751a8",
   "request_policy": {
     "head_then_get": true,
     "bounded_html_bytes": 65536,
@@ -176,7 +27,7 @@
   "counts": {
     "access_restricted": 4,
     "network_error": 6,
-    "reachable": 149
+    "reachable": 153
   },
   "results": [
     {
@@ -2853,6 +2704,60 @@
       ]
     },
     {
+      "url": "https://arxiv.org/abs/2611.08409",
+      "checked_at": "2026-12-31T21:01:40+00:00",
+      "state": "reachable",
+      "http_status": 206,
+      "final_url": "https://arxiv.org/abs/2611.08409",
+      "attempts": [
+        {
+          "method": "HEAD",
+          "checked_at": "2026-12-31T21:01:40+00:00",
+          "http_status": 200,
+          "final_url": "https://arxiv.org/abs/2611.08409",
+          "content_type": "text/html; charset=utf-8",
+          "state": "reachable",
+          "elapsed_ms": 118
+        },
+        {
+          "method": "GET",
+          "checked_at": "2026-12-31T21:01:40+00:00",
+          "http_status": 206,
+          "final_url": "https://arxiv.org/abs/2611.08409",
+          "content_type": "text/html; charset=utf-8",
+          "state": "reachable",
+          "elapsed_ms": 71
+        }
+      ]
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.15344",
+      "checked_at": "2026-12-31T21:01:41+00:00",
+      "state": "reachable",
+      "http_status": 206,
+      "final_url": "https://arxiv.org/abs/2612.15344",
+      "attempts": [
+        {
+          "method": "HEAD",
+          "checked_at": "2026-12-31T21:01:41+00:00",
+          "http_status": 200,
+          "final_url": "https://arxiv.org/abs/2612.15344",
+          "content_type": "text/html; charset=utf-8",
+          "state": "reachable",
+          "elapsed_ms": 74
+        },
+        {
+          "method": "GET",
+          "checked_at": "2026-12-31T21:01:41+00:00",
+          "http_status": 206,
+          "final_url": "https://arxiv.org/abs/2612.15344",
+          "content_type": "text/html; charset=utf-8",
+          "state": "reachable",
+          "elapsed_ms": 118
+        }
+      ]
+    },
+    {
       "url": "https://botorch.org/docs/overview",
       "checked_at": "2026-12-11T13:00:11+00:00",
       "state": "reachable",
@@ -2908,19 +2813,19 @@
     },
     {
       "url": "https://cs.nju.edu.cn/zhouzh/zhouzh.files/publication/icdm08b.pdf",
-      "checked_at": "2026-12-11T13:00:11+00:00",
+      "checked_at": "2026-12-31T21:01:40+00:00",
       "state": "network_error",
       "http_status": null,
       "final_url": "https://cs.nju.edu.cn/zhouzh/zhouzh.files/publication/icdm08b.pdf",
       "attempts": [
         {
           "method": "HEAD",
-          "checked_at": "2026-12-11T13:00:11+00:00",
+          "checked_at": "2026-12-31T21:01:40+00:00",
           "http_status": null,
           "final_url": "https://cs.nju.edu.cn/zhouzh/zhouzh.files/publication/icdm08b.pdf",
           "state": "network_error",
           "error": "OSError: request could not be completed",
-          "elapsed_ms": 276
+          "elapsed_ms": 1179
         }
       ]
     },
@@ -3007,32 +2912,32 @@
     },
     {
       "url": "https://deepmind.google/blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/",
-      "checked_at": "2026-12-11T13:00:13+00:00",
+      "checked_at": "2026-12-31T21:01:40+00:00",
       "state": "network_error",
       "http_status": null,
       "final_url": "https://deepmind.google/blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/",
       "attempts": [
         {
           "method": "HEAD",
-          "checked_at": "2026-12-11T13:00:13+00:00",
+          "checked_at": "2026-12-31T21:01:40+00:00",
           "http_status": null,
           "final_url": "https://deepmind.google/blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/",
           "state": "network_error",
           "error": "OSError: request could not be completed",
-          "elapsed_ms": 27
+          "elapsed_ms": 81
         }
       ]
     },
     {
       "url": "https://deepmind.google/blog/alphageometry-an-olympiad-level-ai-system-for-geometry/",
-      "checked_at": "2026-12-11T13:00:13+00:00",
+      "checked_at": "2026-12-31T21:01:40+00:00",
       "state": "network_error",
       "http_status": null,
       "final_url": "https://deepmind.google/blog/alphageometry-an-olympiad-level-ai-system-for-geometry/",
       "attempts": [
         {
           "method": "HEAD",
-          "checked_at": "2026-12-11T13:00:13+00:00",
+          "checked_at": "2026-12-31T21:01:40+00:00",
           "http_status": null,
           "final_url": "https://deepmind.google/blog/alphageometry-an-olympiad-level-ai-system-for-geometry/",
           "state": "network_error",
@@ -3043,19 +2948,19 @@
     },
     {
       "url": "https://deepmind.google/models/genie/",
-      "checked_at": "2026-12-11T13:00:13+00:00",
+      "checked_at": "2026-12-31T21:01:41+00:00",
       "state": "network_error",
       "http_status": null,
       "final_url": "https://deepmind.google/models/genie/",
       "attempts": [
         {
           "method": "HEAD",
-          "checked_at": "2026-12-11T13:00:13+00:00",
+          "checked_at": "2026-12-31T21:01:41+00:00",
           "http_status": null,
           "final_url": "https://deepmind.google/models/genie/",
           "state": "network_error",
           "error": "OSError: request could not be completed",
-          "elapsed_ms": 8
+          "elapsed_ms": 9
         }
       ]
     },
@@ -3574,55 +3479,55 @@
     },
     {
       "url": "https://research.google/blog/introducing-nested-learning-a-new-ml-paradigm-for-continual-learning/",
-      "checked_at": "2026-12-11T13:00:25+00:00",
+      "checked_at": "2026-12-31T21:01:41+00:00",
       "state": "network_error",
       "http_status": null,
       "final_url": "https://research.google/blog/introducing-nested-learning-a-new-ml-paradigm-for-continual-learning/",
       "attempts": [
         {
           "method": "HEAD",
-          "checked_at": "2026-12-11T13:00:23+00:00",
+          "checked_at": "2026-12-31T21:01:40+00:00",
           "http_status": 200,
           "final_url": "https://research.google/blog/introducing-nested-learning-a-new-ml-paradigm-for-continual-learning/",
           "content_type": "text/html; charset=utf-8",
           "state": "reachable",
-          "elapsed_ms": 995
+          "elapsed_ms": 596
         },
         {
           "method": "GET",
-          "checked_at": "2026-12-11T13:00:25+00:00",
+          "checked_at": "2026-12-31T21:01:41+00:00",
           "http_status": null,
           "final_url": "https://research.google/blog/introducing-nested-learning-a-new-ml-paradigm-for-continual-learning/",
           "state": "network_error",
           "error": "OSError: request could not be completed",
-          "elapsed_ms": 113
+          "elapsed_ms": 937
         }
       ]
     },
     {
       "url": "https://research.google/pubs/solving-olympiad-geometry-without-human-demonstrations/",
-      "checked_at": "2026-12-11T13:00:26+00:00",
+      "checked_at": "2026-12-31T21:01:43+00:00",
       "state": "network_error",
       "http_status": null,
       "final_url": "https://research.google/pubs/solving-olympiad-geometry-without-human-demonstrations/",
       "attempts": [
         {
           "method": "HEAD",
-          "checked_at": "2026-12-11T13:00:25+00:00",
+          "checked_at": "2026-12-31T21:01:42+00:00",
           "http_status": 200,
           "final_url": "https://research.google/pubs/solving-olympiad-geometry-without-human-demonstrations/",
           "content_type": "text/html; charset=utf-8",
           "state": "reachable",
-          "elapsed_ms": 488
+          "elapsed_ms": 499
         },
         {
           "method": "GET",
-          "checked_at": "2026-12-11T13:00:26+00:00",
+          "checked_at": "2026-12-31T21:01:43+00:00",
           "http_status": null,
           "final_url": "https://research.google/pubs/solving-olympiad-geometry-without-human-demonstrations/",
           "state": "network_error",
           "error": "OSError: request could not be completed",
-          "elapsed_ms": 100
+          "elapsed_ms": 535
         }
       ]
     },
@@ -4221,6 +4126,33 @@
       ]
     },
     {
+      "url": "https://www.nature.com/articles/s42256-026-01350-5",
+      "checked_at": "2026-12-31T21:01:42+00:00",
+      "state": "reachable",
+      "http_status": 200,
+      "final_url": "https://www.nature.com/articles/s42256-026-01350-5?error=cookies_not_supported&code=327ae927-68ca-43ea-b0c2-c901adf2eb94",
+      "attempts": [
+        {
+          "method": "HEAD",
+          "checked_at": "2026-12-31T21:01:41+00:00",
+          "http_status": 200,
+          "final_url": "https://www.nature.com/articles/s42256-026-01350-5?error=cookies_not_supported&code=c76353f3-78b7-458c-94f5-314ff1233955",
+          "content_type": "text/html; charset=utf-8",
+          "state": "reachable",
+          "elapsed_ms": 1177
+        },
+        {
+          "method": "GET",
+          "checked_at": "2026-12-31T21:01:42+00:00",
+          "http_status": 200,
+          "final_url": "https://www.nature.com/articles/s42256-026-01350-5?error=cookies_not_supported&code=327ae927-68ca-43ea-b0c2-c901adf2eb94",
+          "content_type": "text/html; charset=utf-8",
+          "state": "reachable",
+          "elapsed_ms": 1179
+        }
+      ]
+    },
+    {
       "url": "https://www.sbert.net/examples/sentence_transformer/applications/retrieve_rerank/README.html",
       "checked_at": "2026-12-11T13:00:30+00:00",
       "state": "reachable",
@@ -4325,6 +4257,33 @@
           "content_type": "text/html; charset=utf-8",
           "state": "reachable",
           "elapsed_ms": 67
+        }
+      ]
+    },
+    {
+      "url": "https://www.w3.org/TR/2026/WD-sparql12-rl-20261222/",
+      "checked_at": "2026-12-31T21:01:42+00:00",
+      "state": "reachable",
+      "http_status": 200,
+      "final_url": "https://www.w3.org/TR/2026/WD-sparql12-rl-20261222/",
+      "attempts": [
+        {
+          "method": "HEAD",
+          "checked_at": "2026-12-31T21:01:41+00:00",
+          "http_status": 200,
+          "final_url": "https://www.w3.org/TR/2026/WD-sparql12-rl-20261222/",
+          "content_type": "text/html; charset=utf-8",
+          "state": "reachable",
+          "elapsed_ms": 53
+        },
+        {
+          "method": "GET",
+          "checked_at": "2026-12-31T21:01:42+00:00",
+          "http_status": 200,
+          "final_url": "https://www.w3.org/TR/2026/WD-sparql12-rl-20261222/",
+          "content_type": "text/html; charset=utf-8",
+          "state": "reachable",
+          "elapsed_ms": 52
         }
       ]
     },
