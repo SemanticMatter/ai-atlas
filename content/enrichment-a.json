@@ -20,7 +20,7 @@
   },
   {
     "id": "topic-002",
-    "context": "Logical reasoning operates on statements with formally defined meanings. A theorem prover searches for a derivation from assumptions, while a satisfiability solver asks whether constraints can all hold at once. Program synthesis adds a construction problem: find a program that meets a specification or matches examples. These methods are useful when correctness can be stated precisely, such as checking access rules, finding a schedule, or verifying a small software component. A neural model can propose candidate steps, while a symbolic checker determines whether those steps follow the specified rules.",
+    "context": "Logical reasoning operates on statements with formally defined meanings. A theorem prover searches for a derivation from assumptions, while a satisfiability solver asks whether constraints can all hold at once. Program synthesis adds a construction problem: find a program that meets a specification or matches examples. These methods are useful when correctness can be stated precisely, such as checking access rules, finding a schedule, or verifying a small software component. A neural model can propose candidate steps, while a symbolic checker determines whether those steps follow the specified rules. The SPARQL 1.2 RL Working Draft illustrates declarative rule evaluation over RDF graphs. Rules derive additional statements from input data, rather than merely retrieving stored statements. The draft is still evolving.",
     "example": "An illustrative access-control checker represents users, roles and permissions as logical conditions. It searches for a configuration in which an unapproved user could reach a restricted dataset, returning either a counterexample or a result scoped to the encoded policy.",
     "limitation": "Formal guarantees apply to the formal specification and assumptions. They do not establish that the specification captures every real requirement, and expressive reasoning problems can demand substantial time or memory.",
     "refs": [
@@ -33,6 +33,13 @@
         "title": "Introduction to the Z3 theorem prover",
         "url": "https://microsoft.github.io/z3guide/docs/logic/intro/",
         "kind": "documentation"
+      },
+      {
+        "title": "SPARQL 1.2 RL",
+        "url": "https://www.w3.org/TR/2026/WD-sparql12-rl-20261222/",
+        "kind": "standard",
+        "review_status": "draft",
+        "revised_at": "2026-12-22"
       }
     ],
     "related": [
